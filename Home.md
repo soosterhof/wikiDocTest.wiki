@@ -72,9 +72,7 @@ Skpapr en anslutning till webscraper API och hanterar svarskoden. Vid framgångs
 Hämtar data från API, skriver datan till en CSV-fil, och räknar antalet leads både i CSV-filen och från API-anropet. Vid första API-anropet skapas CSV-filen, annars kontrolleras och räknas leads.
 
 * **String getElementTextContent(Element element, String tagName)**\
-Hämtar textinnehållet för ett specifikt taggnamn från ett XML-element.
-> **element**: XML-elementet som innehåller taggen.
-> **tagName**: Namnet på taggen vars innehåll ska hämtas.
+Hämtar textinnehållet för ett specifikt taggnamn från ett XML-element. **element** tar emot ett XML-elementet som innehåller taggen. **tagName** tar emot namnet på taggen vars innehåll ska hämtas.
 
 * **boolean doesFileExist()**\
 Kontrollerar om CSV-filen existerar. Returnerar true om filen existerar, annars false och används för att avgöra om det är första gången API-anropet görs eller om leads CSV-filen redan finns.
