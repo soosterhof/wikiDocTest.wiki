@@ -1,10 +1,10 @@
 ### ValidateData.java
 Klassen ansvarar för att validera en lista med leads från en csv-fil. Den säkerställer att dubbletter tas bort och loggas. Kollar om det finns tommma obligtoriska fält i leads listan och validerar e-post, telefonnummer och postnummer, samt loggar resultatet av valideringen. Klassen skickar också ett meddelande via e-post om valideringsresultaten.
 
-**Klass konstruktor**
-Initierar **readProperties**, **logger** och **sendMail** klass objekten och kallar på metoden **getProperies()** för att hämta properties.
+**Konstruktor**
+* Initierar **readProperties**, **logger** och **sendMail** klass objekten och kallar på metoden **getProperies()** för att hämta properties.
 
-**Klass metoder**
+**Metoder**
 * **getProperties()**
 Hämtar antalet beställda leads från propertiesfilen "conf.properties" och tilldelar antalet till int variablen **amountOrderedLeads**.
 * **validateLeads()**
