@@ -38,15 +38,11 @@ Ansvarar för att räkna antalet leads i en CSV-fil och från ett API-anrop. Den
 * **static ApiLeadsChecker getInstance()**\
 Skapar och/eller returnerar singleton-instansen av ApiLeadsChecker.
 
-* **validateLeads()**\
-Denna metod startar valideringsprocessen genom att anropa de metoder som finns i klassen och som kommer beskrivas nedan. 
-* **checkForDuplicate()**\
-Läser lead-listan från CSV-filen och kontrollerar om det finns dubbletter. Loggar och tar bort eventuella dubbletter som hittas. 
-* **readValidateLeads()**\
-Validerar varje lead från CSV-filen. Kontrollerar om obligatoriska fält finns och om telefonnummer, postnummer samt e-post matchar regex uttryck med inbyggda metoden **Pattern.matches()**. Om det är ett trasigt lead, läggs den till i en String array lista **brokenLeads** och loggas. Annars om leaden går igenom valideringsprocessen läggs den till i String array listan **validatedLeads**.
-* **sendBrokenLeads()**\
-Om trasiga leads hittas skickas ett epost meddelande, inklusive procentandelen och vilka leads som är trasiga. 
-* **writeCorrectLeads()**\
-Skriver över den befintliga CSV-filen med validerade godkända leads och ersätter det ursprungliga innehållet. 
-* **checkForOrderedVsCorrectLeads()**
-Jämför antalet beställda leads med antalet validerade godkända leads och loggar betydande avvikelser. Skickar sedan ett e-post meddelande om skillnaden är över eller mindre än 10%.
+* **countLeadsInCsv(String filePath)**\
+Läser och räknar antalet rader (leads) i CSV-filen, exklusive header-raden.
+
+* **countLeadsInApi(Document document)**\
+Använder ett Document-objekt för att extrahera och räkna antalet lead-element från API-anropet
+
+* **Boolean checkingForNewLeads()**\
+Jämför antalet leads i CSV-filen med antalet leads från API-anropet. Om antalet är olika, sätts **newLeads** boolean variablen till true, annars till false
