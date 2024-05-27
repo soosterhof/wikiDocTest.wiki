@@ -27,6 +27,8 @@ Skriver över den befintliga CSV-filen med validerade godkända leads och ersät
 * **checkForOrderedVsCorrectLeads()**
 Jämför antalet beställda leads med antalet validerade godkända leads och loggar betydande avvikelser. Skickar sedan ett e-post meddelande om skillnaden är över eller mindre än 10%.
 
+***
+
 ### ApiLeadsChecker.java
 Ansvarar för att räkna antalet leads i en CSV-fil och från ett API-anrop. Den jämför dessa räkningar för att avgöra om det finns nya leads att skicka till Dolibarr. Klassen använder Singleton-mönstret för att säkerställa att endast en instans av klassen används.
 
@@ -46,3 +48,9 @@ Använder ett Document-objekt för att extrahera och räkna antalet lead-element
 
 * **Boolean checkingForNewLeads()**\
 Jämför antalet leads i CSV-filen med antalet leads från API-anropet. Om antalet är olika, sätts **newLeads** boolean variablen till true, annars till false
+
+***
+
+
+
+
