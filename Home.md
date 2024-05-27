@@ -1,3 +1,6 @@
+
+***
+
 ### ValidateData.java
 Klassen ansvarar för att validera en lista med leads från en csv-fil. Den säkerställer att dubbletter tas bort och loggas. Kollar om det finns tommma obligtoriska fält i leads listan och validerar e-post, telefonnummer och postnummer, samt loggar resultatet av valideringen. Klassen skickar också ett meddelande via e-post om valideringsresultaten.
 
@@ -51,6 +54,27 @@ Jämför antalet leads i CSV-filen med antalet leads från API-anropet. Om antal
 
 ***
 
+### GetData.java
+Klassens syfte är att hämta data från webscraper genom ett API-anrop, spara leads-datan till en CSV-fil och hanterar loggning samt e-postnotifieringar vid fel. Den jämför även antalet leads från tidigare och nuvarande API-anrop.
 
+**Konstruktor**
+* Initierar **logger**, **readProperties** och **sendMail** klass objekten och kallar på metoden **initialize()** för att hämta properties.
 
+**Metoder**
 
+* **initialize()**\
+När denna funktion anropas så läses API-egenskaper in från propertiesfilen "conf.properties" och tilldelar egenskaperna till String variabler.
+
+* **establishConnection()**\
+Skpapr en anslutning till webscraper API och hanterar svarskoden. Vid framgångsrikt svar kallas metoden **WriteToCSV()**.
+
+* **WriteToCSV()**\
+Hämtar data från API, skriver datan till en CSV-fil, och räknar antalet leads både i CSV-filen och från API-anropet. Vid första API-anropet skapas CSV-filen, annars kontrolleras och räknas leads.
+
+* **String getElementTextContent(Element element, String tagName)**\
+Hämtar textinnehållet för ett specifikt taggnamn från ett XML-element.
+> **element**: XML-elementet som innehåller taggen.
+> **tagName**: Namnet på taggen vars innehåll ska hämtas.
+
+* **boolean doesFileExist()**\
+Kontrollerar om CSV-filen existerar. Returnerar true om filen existerar, annars false och används för att avgöra om det är första gången API-anropet görs eller om leads CSV-filen redan finns.
