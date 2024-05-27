@@ -57,6 +57,10 @@ Jämför antalet leads i CSV-filen med antalet leads från API-anropet. Om antal
 ### GetData.java
 Klassens syfte är att hämta data från webscraper genom ett API-anrop, spara leads-datan till en CSV-fil och hanterar loggning samt e-postnotifieringar vid fel. Den jämför även antalet leads från tidigare och nuvarande API-anrop.
 
+**JAR-fil som behövs: mysql-connector-j-8.3.0.jar**
+Är en Java-biblioteksfil som fungerar som en JDBC-driver (Java Database Connectivity) för att möjliggöra kommunikation mellan en Java-applikation och en MySQL-databas.
+I detta projekt används den för att kunna koppla upp till dolibarrs databas för att skicka in leads.\
+
 **Konstruktor**
 * Initierar **logger**, **readProperties** och **sendMail** klass objekten och kallar på metoden **initialize()** för att hämta properties.
 
@@ -79,9 +83,7 @@ Kontrollerar om CSV-filen existerar. Returnerar true om filen existerar, annars 
 
 ***
 
-## Jar filen **mysql-connector-j-8.3.0.jar**
-Är en Java-biblioteksfil som fungerar som en JDBC-driver (Java Database Connectivity) för att möjliggöra kommunikation mellan en Java-applikation och en MySQL-databas.
-I detta projekt används den för att kunna koppla upp till dolibarrs databas för att skicka in leads.\
+##JAR filer installation
 
 För detta projekt är JAR-filerna redan kopplade och redo att användas men om det skulle den ej skulle fungera, följ dessa steg:\
 
@@ -91,4 +93,4 @@ För detta projekt är JAR-filerna redan kopplade och redo att användas men om 
 * Välj Build Path -> Configure Build Path.
 * Klicka på fliken Libraries.
 * Klicka på Add External JARs.
-* Navigera till platsen där mysql-connector-j-8.3.0.jar finns (ProofOfConcept/lib) och välj den.
+* Navigera till platsen där jar filerna finns (ProofOfConcept/lib) och välj den.
