@@ -76,3 +76,19 @@ Hämtar textinnehållet för ett specifikt taggnamn från ett XML-element. **ele
 
 * **boolean doesFileExist()**\
 Kontrollerar om CSV-filen existerar. Returnerar true om filen existerar, annars false och används för att avgöra om det är första gången API-anropet görs eller om leads CSV-filen redan finns.
+
+***
+
+## Jar filen **mysql-connector-j-8.3.0.jar**
+Är en Java-biblioteksfil som fungerar som en JDBC-driver (Java Database Connectivity) för att möjliggöra kommunikation mellan en Java-applikation och en MySQL-databas.
+I detta projekt används den för att kunna koppla upp till dolibarrs databas för att skicka in leads.\
+
+För detta projekt är JAR-filerna redan kopplade och redo att användas men om det skulle den ej skulle fungera, följ dessa steg:\
+
+**Lägg till JAR-filen i Eclipse Projektets Bibliotek (gäller för samtliga JAR-filer):**
+
+* Högerklicka på projektet i Project Explorer.
+* Välj Build Path -> Configure Build Path.
+* Klicka på fliken Libraries.
+* Klicka på Add External JARs.
+* Navigera till platsen där mysql-connector-j-8.3.0.jar finns (ProofOfConcept/lib) och välj den.
